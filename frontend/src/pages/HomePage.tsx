@@ -145,7 +145,7 @@ export function HomePage() {
       ))}
 
       {!simple && (
-        <section className="card" aria-labelledby="permissions-title">
+        <section className="card tech-card" aria-labelledby="permissions-title">
           <h2 id="permissions-title">Tus permisos</h2>
           {user.permissions.length === 0 ? (
             <p>No tienes permisos especiales.</p>
@@ -162,7 +162,7 @@ export function HomePage() {
       )}
 
       {!simple && institution && (
-        <section className="card" aria-labelledby="modules-title">
+        <section className="card tech-card" aria-labelledby="modules-title">
           <h2 id="modules-title">Módulos de tu institución</h2>
           <ul>
             {institution.modules.map((module) => (

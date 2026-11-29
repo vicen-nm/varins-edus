@@ -635,3 +635,73 @@ button:active:not(:disabled) { transform: scale(0.98); }
     bottom: calc(var(--space-3) + var(--safe-bottom));
   }
 }
+
+/* ---- Bottom navigation and student screens (step 45C) ---- */
+h1 { overflow-wrap: anywhere; }
+
+.link-list a { justify-content: space-between; }
+.link-list a::after { content: '›'; color: var(--color-text-muted); font-size: 1.25rem; }
+
+.id-card .qr-box { max-width: min(100%, 340px); }
+
+.bottom-nav { display: none; }
+
+@media (max-width: 640px) {
+  .bottom-nav {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    padding: 0 env(safe-area-inset-right, 0px) var(--safe-bottom) env(safe-area-inset-left, 0px);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .bottom-nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--nav-height);
+    padding: 0 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    border-top: 3px solid transparent;
+  }
+
+  .bottom-nav__link.is-active { color: var(--color-primary); border-top-color: var(--color-primary); }
+
+  /* With the bar: room for it at the bottom, and fixed items sit above it. */
+  .has-nav .page { padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 5rem); }
+  .has-nav .banner,
+  .has-nav .read-aloud { bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--space-3)); }
+
+  .tech-card { display: none; }
+
+  /* Camera: tall and filling the width, like a phone camera app. */
+  .scan-video { max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+  /* Stacked table: each row becomes a card, each cell shows its label. */
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table--stack tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+  .table--stack td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-1) 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+  }
+  .table--stack td::before { content: attr(data-label); flex: none; font-weight: 600; text-align: left; color: var(--color-text-muted); }
+  .table--stack td:empty { display: none; }
+}
+
+@media print { .bottom-nav { display: none !important; } }
