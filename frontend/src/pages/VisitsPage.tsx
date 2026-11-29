@@ -258,7 +258,7 @@ export function VisitsPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Visitante</th>
@@ -272,16 +272,16 @@ export function VisitsPage() {
                 <tbody>
                   {data.items.map((v) => (
                     <tr key={v.id}>
-                      <td>
+                      <td data-label="Visitante">
                         {v.fullName}
                         {v.phone && <span className="hint"> {v.phone}</span>}
                       </td>
-                      <td>
+                      <td data-label="Identificación">
                         <code>{v.identificationNumber}</code>
                       </td>
-                      <td>{v.host}</td>
-                      <td>{v.reason}</td>
-                      <td>
+                      <td data-label="Visita a">{v.host}</td>
+                      <td data-label="Motivo">{v.reason}</td>
+                      <td data-label="Estado">
                         {statusLabel(v.status)}
                         <span className="hint">
                           {' '}
@@ -290,7 +290,7 @@ export function VisitsPage() {
                           {v.exitedAt && ` · salió ${clock(v.exitedAt)}`}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Acciones">
                         <div className="actions">
                           <button type="button" className="secondary" onClick={() => showSignature(v)}>
                             Firma

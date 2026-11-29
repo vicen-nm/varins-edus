@@ -705,3 +705,21 @@ h1 { overflow-wrap: anywhere; }
 }
 
 @media print { .bottom-nav { display: none !important; } }
+
+/* ---- Staff screens (step 45D) ---- */
+@media (max-width: 640px) {
+  /* The bottom bar already has "Inicio". */
+  .has-nav .page__header > .link { display: none; }
+
+  /* Shorter camera, so the result below it stays on screen. */
+  .scan-video { aspect-ratio: 4 / 3; }
+  .is-confirming .scan-video { aspect-ratio: auto; height: 6rem; }
+
+  .scan-result { font-size: 1.25rem; }
+  .vehicle-list li button { width: 100%; }
+
+  /* Buttons inside stacked tables: real touch size, not stretched. */
+  .table--stack button { min-height: var(--tap-size); }
+  .table--stack .actions { margin-top: 0; justify-content: flex-end; }
+  .table--stack .actions > button { flex: 0 1 auto; }
+}

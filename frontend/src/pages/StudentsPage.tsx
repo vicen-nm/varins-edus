@@ -255,7 +255,7 @@ export function StudentsPage() {
 
             {data && data.items.length > 0 && (
               <div className="table-wrap">
-                <table className="table">
+                <table className="table table--stack">
                   <thead>
                     <tr>
                       <th scope="col">Cédula</th>
@@ -269,17 +269,17 @@ export function StudentsPage() {
                   <tbody>
                     {data.items.map((s) => (
                       <tr key={s.personId}>
-                        <td>
+                        <td data-label="Cédula">
                           <code>{s.identificationNumber}</code>
                         </td>
-                        <td>
+                        <td data-label="Nombre">
                           {s.firstName} {s.lastName}
                         </td>
-                        <td>{s.group ?? '—'}</td>
-                        <td>{s.hasAccount ? 'Sí' : 'No'}</td>
-                        <td>{CODE_LABELS[s.codeStatus]}</td>
+                        <td data-label="Grupo">{s.group ?? '—'}</td>
+                        <td data-label="Cuenta">{s.hasAccount ? 'Sí' : 'No'}</td>
+                        <td data-label="Código">{CODE_LABELS[s.codeStatus]}</td>
                         {canGenerate && (
-                          <td>
+                          <td data-label="Acción">
                             {!s.hasAccount && (
                               <button
                                 type="button"

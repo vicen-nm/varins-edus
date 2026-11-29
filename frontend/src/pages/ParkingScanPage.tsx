@@ -169,7 +169,7 @@ export function ParkingScanPage() {
       )}
 
       {allowed && (
-        <section className="card id-card" aria-live="polite">
+        <section className={preview ? 'card id-card is-confirming' : 'card id-card'} aria-live="polite">
           {!running && <p>Apunta la cámara al código QR del carné del estudiante.</p>}
 
           {running && <QrScanner active={scanning} onDetected={(text) => void check(text)} onError={handleCameraError} />}
