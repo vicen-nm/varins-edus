@@ -584,3 +584,54 @@ input[type='range'] {
   background: var(--color-bg);
   border-radius: var(--radius);
 }
+
+/* ---- Mobile base (step 45B) ---- */
+html { -webkit-text-size-adjust: 100%; }
+
+body { min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
+
+a, button, input, select, textarea, summary { touch-action: manipulation; }
+
+textarea { width: 100%; min-height: 6rem; padding: var(--space-2) var(--space-3); font: inherit; color: inherit; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); resize: vertical; }
+
+a:focus-visible, textarea:focus-visible, summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+button:active:not(:disabled) { transform: scale(0.98); }
+
+/* Safe areas (notch, gesture bar) and room at the bottom for the fixed read-aloud button. */
+.page {
+  padding-top: max(var(--space-5), env(safe-area-inset-top, 0px));
+  padding-right: max(var(--space-3), env(safe-area-inset-right, 0px));
+  padding-bottom: calc(5rem + var(--safe-bottom));
+  padding-left: max(var(--space-3), env(safe-area-inset-left, 0px));
+}
+
+.login {
+  padding-top: max(var(--space-3), env(safe-area-inset-top, 0px));
+  padding-right: max(var(--space-3), env(safe-area-inset-right, 0px));
+  padding-bottom: max(var(--space-3), var(--safe-bottom));
+  padding-left: max(var(--space-3), env(safe-area-inset-left, 0px));
+}
+
+.page__header { flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  .page { padding-top: max(var(--space-4), env(safe-area-inset-top, 0px)); gap: var(--space-3); }
+  .card { padding: var(--space-3); }
+  .actions { flex-wrap: wrap; }
+  .actions > button { flex: 1 1 10rem; }
+  .filters { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 5.5rem 1fr 2.5rem; }
+  .stat strong { font-size: 1.75rem; }
+  .audit-json { max-width: 100%; }
+  .banner {
+    left: max(var(--space-3), env(safe-area-inset-left, 0px));
+    right: max(var(--space-3), env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-3) + var(--safe-bottom));
+  }
+  .read-aloud {
+    right: max(var(--space-3), env(safe-area-inset-right, 0px));
+    bottom: calc(var(--space-3) + var(--safe-bottom));
+  }
+}

@@ -28,6 +28,10 @@
   --space-5: 2.5rem;
 
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-primary) 45%, transparent);
+
+--tap-size: 44px;
+--nav-height: 4rem;
+--safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @media (prefers-color-scheme: dark) {
