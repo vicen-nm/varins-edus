@@ -723,3 +723,16 @@ h1 { overflow-wrap: anywhere; }
   .table--stack .actions { margin-top: 0; justify-content: flex-end; }
   .table--stack .actions > button { flex: 0 1 auto; }
 }
+
+/* ---- Lists, reports and admin (step 45E) ---- */
+@media (max-width: 640px) {
+  /* Stacked cells align right; details (audit JSON) read better from the left. */
+  .table--stack td > details { text-align: left; }
+  .table--stack td > details summary { min-height: var(--tap-size); display: flex; align-items: center; }
+
+  /* A cell whose action buttons are all hidden has nothing to show. */
+  .table--stack td:has(> .actions:empty) { display: none; }
+
+  /* Page-level pager and filter buttons: easy to hit. */
+  .filters .actions > button { width: 100%; }
+}

@@ -176,7 +176,7 @@ export function AuditPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Cuándo</th>
@@ -190,17 +190,17 @@ export function AuditPage() {
                 <tbody>
                   {data.items.map((a) => (
                     <tr key={a.id}>
-                      <td>{stamp(a.occurredAt)}</td>
-                      <td>{a.username ?? '—'}</td>
-                      <td>
+                      <td data-label="Cuándo">{stamp(a.occurredAt)}</td>
+                      <td data-label="Quién">{a.username ?? '—'}</td>
+                      <td data-label="Qué pasó">
                         {describeAction(a.action)}
                         <span className="hint"> {a.action}</span>
                       </td>
-                      <td>
+                      <td data-label="Registro">
                         {a.entityType} <code>{shortId(a.entityId)}</code>
                       </td>
-                      <td>{a.ipAddress ?? '—'}</td>
-                      <td>
+                      <td data-label="IP">{a.ipAddress ?? '—'}</td>
+                      <td data-label="Detalle">
                         {a.metadata ? (
                           <details>
                             <summary>Ver</summary>

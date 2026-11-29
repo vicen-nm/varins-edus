@@ -209,7 +209,7 @@ export function ExitPermitsPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Estudiante</th>
@@ -224,14 +224,14 @@ export function ExitPermitsPage() {
                 <tbody>
                   {data.items.map((p) => (
                     <tr key={p.id}>
-                      <td>
+                      <td data-label="Estudiante">
                         {p.firstName} {p.lastName}
                         <span className="hint"> {p.group ?? 'Sin grupo'}</span>
                       </td>
-                      <td>{dayLabel(p.date)}</td>
-                      <td>{formatWindow(p.fromTime, p.toTime)}</td>
-                      <td>{p.reason}</td>
-                      <td>
+                      <td data-label="Fecha">{dayLabel(p.date)}</td>
+                      <td data-label="Horario">{formatWindow(p.fromTime, p.toTime)}</td>
+                      <td data-label="Motivo">{p.reason}</td>
+                      <td data-label="Estado">
                         {statusLabel(p.status)}
                         {p.status === 'used' && p.usedAt && (
                           <span className="hint">
@@ -240,8 +240,8 @@ export function ExitPermitsPage() {
                           </span>
                         )}
                       </td>
-                      <td>{p.createdBy ?? '—'}</td>
-                      <td>
+                      <td data-label="Creado por">{p.createdBy ?? '—'}</td>
+                      <td data-label="Acción">
                         {p.status === 'active' && (
                           <button
                             type="button"

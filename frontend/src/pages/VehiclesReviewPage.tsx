@@ -204,7 +204,7 @@ export function VehiclesReviewPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Placa</th>
@@ -218,28 +218,28 @@ export function VehiclesReviewPage() {
                 <tbody>
                   {data.items.map((v) => (
                     <tr key={v.id}>
-                      <td>
+                      <td data-label="Placa">
                         <code>{v.plate}</code>
                       </td>
-                      <td>
+                      <td data-label="Vehículo">
                         {v.make} {v.model}, {v.color}
                       </td>
-                      <td>
+                      <td data-label="Estudiante">
                         {v.firstName} {v.lastName}
                         <span className="hint"> {v.group ?? 'Sin grupo'}</span>
                       </td>
-                      <td>
+                      <td data-label="Estado">
                         {statusLabel(v.status)}
                         {v.statusNote && <span className="hint"> Motivo: {v.statusNote}</span>}
                       </td>
-                      <td>
+                      <td data-label="Revisado por">
                         {v.reviewedBy ?? '—'}
                         {v.reviewedAt && (
                           <span className="hint"> {new Date(v.reviewedAt).toLocaleDateString('es-CR')}</span>
                         )}
                       </td>
                       {canManage && (
-                        <td>
+                        <td data-label="Acciones">
                           <div className="actions">
                             {v.status === 'pending' && (
                               <>

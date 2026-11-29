@@ -122,13 +122,13 @@ export function AccessEventsPage() {
                 <tbody>
                   {data.items.map((e) => (
                     <tr key={e.id}>
-                      <td>{new Date(e.occurredAt).toLocaleTimeString('es-CR')}</td>
-                      <td>
+                      <td data-label="Hora">{new Date(e.occurredAt).toLocaleTimeString('es-CR')}</td>
+                      <td data-label="Estudiante">
                         {e.firstName} {e.lastName}
                       </td>
-                      <td>{e.pointName}</td>
-                      <td>{e.serviceName}</td>
-                      <td>{METHOD_LABELS[e.method]}</td>
+                      <td data-label="Punto">{e.pointName}</td>
+                      <td data-label="Servicio">{e.serviceName}</td>
+                      <td data-label="Método">{METHOD_LABELS[e.method]}</td>
                     </tr>
                   ))}
                 </tbody>

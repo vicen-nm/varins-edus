@@ -284,7 +284,7 @@ export function UsersPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Usuario</th>
@@ -298,14 +298,16 @@ export function UsersPage() {
                 <tbody>
                   {data.items.map((u) => (
                     <tr key={u.id}>
-                      <td>
+                      <td data-label="Usuario">
                         <code>{u.username}</code>
                       </td>
-                      <td>{u.isStudent ? 'Estudiante' : u.isDevice ? 'Pantalla' : 'Personal'}</td>
-                      <td>{u.roles.map(roleLabel).join(', ') || '—'}</td>
-                      <td>{!u.isActive ? 'Inactivo' : u.isLocked ? 'Bloqueado (temporal)' : 'Activo'}</td>
-                      <td>{u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString('es-CR') : 'Nunca'}</td>
-                      <td>
+                      <td data-label="Tipo">{u.isStudent ? 'Estudiante' : u.isDevice ? 'Pantalla' : 'Personal'}</td>
+                      <td data-label="Roles">{u.roles.map(roleLabel).join(', ') || '—'}</td>
+                      <td data-label="Estado">{!u.isActive ? 'Inactivo' : u.isLocked ? 'Bloqueado (temporal)' : 'Activo'}</td>
+                      <td data-label="Último ingreso">
+                        {u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString('es-CR') : 'Nunca'}
+                      </td>
+                      <td data-label="Acciones">
                         {u.id === user?.userId ? (
                           <span className="hint">Tu cuenta</span>
                         ) : (

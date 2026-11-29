@@ -206,7 +206,7 @@ export function DevicesPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Usuario</th>
@@ -218,12 +218,14 @@ export function DevicesPage() {
                 <tbody>
                   {data.items.map((d) => (
                     <tr key={d.id}>
-                      <td>
+                      <td data-label="Usuario">
                         <code>{d.username}</code>
                       </td>
-                      <td>{d.isActive ? 'Activa' : 'Desactivada'}</td>
-                      <td>{d.lastLoginAt ? new Date(d.lastLoginAt).toLocaleString('es-CR') : 'Nunca emparejada'}</td>
-                      <td>
+                      <td data-label="Estado">{d.isActive ? 'Activa' : 'Desactivada'}</td>
+                      <td data-label="Última conexión">
+                        {d.lastLoginAt ? new Date(d.lastLoginAt).toLocaleString('es-CR') : 'Nunca emparejada'}
+                      </td>
+                      <td data-label="Acciones">
                         <div className="actions">
                           <button
                             type="button"
