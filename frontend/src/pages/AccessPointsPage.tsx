@@ -86,7 +86,7 @@ export function AccessPointsPage() {
 
           {points.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Nombre</th>
@@ -100,12 +100,12 @@ export function AccessPointsPage() {
                 <tbody>
                   {points.map((p) => (
                     <tr key={p.id}>
-                      <td>{p.name}</td>
-                      <td>{KIND_LABELS[p.kind]}</td>
-                      <td>{p.latitude === null ? 'Sin ubicación' : 'Configurada'}</td>
-                      <td>{p.radiusMeters} m</td>
-                      <td>{p.isActive ? 'Activo' : 'Apagado'}</td>
-                      <td>
+                      <td data-label="Nombre">{p.name}</td>
+                      <td data-label="Tipo">{KIND_LABELS[p.kind]}</td>
+                      <td data-label="Ubicación">{p.latitude === null ? 'Sin ubicación' : 'Configurada'}</td>
+                      <td data-label="Radio">{p.radiusMeters} m</td>
+                      <td data-label="Estado">{p.isActive ? 'Activo' : 'Apagado'}</td>
+                      <td data-label="Acciones">
                         <div className="actions">
                           <button type="button" className="secondary" onClick={() => setEditing(p)}>
                             Editar
@@ -428,7 +428,7 @@ function ServicesPanel({ point, onClose }: { point: AccessPoint; onClose: () => 
 
       {services.length > 0 && (
         <div className="table-wrap">
-          <table className="table">
+          <table className="table table--stack">
             <thead>
               <tr>
                 <th scope="col">Servicio</th>
@@ -441,11 +441,11 @@ function ServicesPanel({ point, onClose }: { point: AccessPoint; onClose: () => 
             <tbody>
               {services.map((s) => (
                 <tr key={s.id}>
-                  <td>{s.name}</td>
-                  <td>{toInputTime(s.startTime)}</td>
-                  <td>{toInputTime(s.endTime)}</td>
-                  <td>{s.isActive ? 'Activo' : 'Apagado'}</td>
-                  <td>
+                  <td data-label="Servicio">{s.name}</td>
+                  <td data-label="Desde">{toInputTime(s.startTime)}</td>
+                  <td data-label="Hasta">{toInputTime(s.endTime)}</td>
+                  <td data-label="Estado">{s.isActive ? 'Activo' : 'Apagado'}</td>
+                  <td data-label="Acción">
                     <button type="button" className="secondary" onClick={() => startEdit(s)}>
                       Editar
                     </button>

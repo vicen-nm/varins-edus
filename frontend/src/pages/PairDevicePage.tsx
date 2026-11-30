@@ -43,6 +43,8 @@ export function PairDevicePage() {
           id="pair-username"
           name="username"
           autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
           spellCheck={false}
           value={username}
           onChange={(e) => setUsername(e.target.value)}

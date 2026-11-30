@@ -736,3 +736,19 @@ h1 { overflow-wrap: anywhere; }
   /* Page-level pager and filter buttons: easy to hit. */
   .filters .actions > button { width: 100%; }
 }
+
+/* ---- Forms and public screens (step 45F) ---- */
+code { overflow-wrap: anywhere; }
+
+input[type='date'], input[type='time'] { min-width: 0; max-width: 100%; }
+input[type='file'] { height: auto; padding: var(--space-2) var(--space-3); }
+
+@media (max-width: 640px) {
+  /* Long forms start at the top, so the keyboard does not push them off screen. */
+  .login { place-items: start center; }
+
+  input[type='checkbox'] { width: 1.5rem; min-height: 1.5rem; flex: none; }
+  .check { min-height: var(--tap-size); }
+
+  .login__form .actions { flex-direction: column; align-items: stretch; }
+}
