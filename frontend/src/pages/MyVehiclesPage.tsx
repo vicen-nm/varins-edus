@@ -137,7 +137,7 @@ export function MyVehiclesPage() {
 
           {items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Placa</th>
@@ -148,18 +148,18 @@ export function MyVehiclesPage() {
                 </thead>
                 <tbody>
                   {items.map((v) => (
-                    <tr key={v.id}>
-                      <td>
+                      <tr key={v.id}>
+                      <td data-label="Placa">
                         <code>{v.plate}</code>
                       </td>
-                      <td>
+                      <td data-label="Vehículo">
                         {v.make} {v.model}, {v.color}
                       </td>
-                      <td>
+                      <td data-label="Estado">
                         {statusLabel(v.status)}
                         {v.statusNote && <span className="hint"> Motivo: {v.statusNote}</span>}
                       </td>
-                      <td>
+                      <td data-label="Acción">
                         {isLive(v.status) && (
                           <button
                             type="button"

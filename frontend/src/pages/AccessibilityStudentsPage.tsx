@@ -111,7 +111,7 @@ export function AccessibilityStudentsPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Estudiante</th>
@@ -122,11 +122,11 @@ export function AccessibilityStudentsPage() {
                 <tbody>
                   {data.items.map((s) => (
                     <tr key={s.personId}>
-                      <td>
+                      <td data-label="Estudiante">
                         {s.firstName} {s.lastName}
                       </td>
-                      <td>{s.group ?? '—'}</td>
-                      <td>
+                      <td data-label="Grupo">{s.group ?? '—'}</td>
+                      <td data-label="Acción">
                         <button type="button" className="secondary" onClick={() => setSelected(s)}>
                           Configurar pantalla
                         </button>

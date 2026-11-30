@@ -109,7 +109,7 @@ export function ParkingEventsPage() {
 
           {data && data.items.length > 0 && (
             <div className="table-wrap">
-              <table className="table">
+              <table className="table table--stack">
                 <thead>
                   <tr>
                     <th scope="col">Placa</th>
@@ -122,16 +122,16 @@ export function ParkingEventsPage() {
                 <tbody>
                   {data.items.map((e) => (
                     <tr key={e.id}>
-                      <td>
+                      <td data-label="Placa">
                         <code>{e.plate}</code>
                       </td>
-                      <td>
+                      <td data-label="Estudiante">
                         {e.firstName} {e.lastName}
                         <span className="hint"> {e.group ?? 'Sin grupo'}</span>
                       </td>
-                      <td>{clock(e.enteredAt)}</td>
-                      <td>{e.exitedAt ? clock(e.exitedAt) : '—'}</td>
-                      <td>{statusLabel(e.status)}</td>
+                      <td data-label="Entrada">{clock(e.enteredAt)}</td>
+                      <td data-label="Salida">{e.exitedAt ? clock(e.exitedAt) : '—'}</td>
+                      <td data-label="Estado">{statusLabel(e.status)}</td>
                     </tr>
                   ))}
                 </tbody>

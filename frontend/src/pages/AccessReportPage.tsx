@@ -183,12 +183,12 @@ export function AccessReportPage() {
                   <tbody>
                     {data.byDay.map((d) => (
                       <tr key={`${d.date}-${d.point}-${d.service}`}>
-                        <td>{d.date}</td>
-                        <td>{d.point}</td>
-                        <td>{d.service}</td>
-                        <td>{d.total}</td>
-                        <td>{d.qr}</td>
-                        <td>{d.manual}</td>
+                        <td data-label="Fecha">{d.date}</td>
+                        <td data-label="Punto">{d.point}</td>
+                        <td data-label="Servicio">{d.service}</td>
+                        <td data-label="Total">{d.total}</td>
+                        <td data-label="QR">{d.qr}</td>
+                        <td data-label="Manual">{d.manual}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -214,8 +214,8 @@ export function AccessReportPage() {
                   <tbody>
                     {data.byGroup.map((g) => (
                       <tr key={g.group ?? 'none'}>
-                        <td>{g.group ?? 'Sin grupo'}</td>
-                        <td>{g.total}</td>
+                        <td data-label="Grupo">{g.group ?? 'Sin grupo'}</td>
+                        <td data-label="Total">{g.total}</td>
                       </tr>
                     ))}
                   </tbody>

@@ -1,4 +1,5 @@
 import { Navigate, Outlet } from 'react-router';
+import { BottomNav } from '../components/BottomNav';
 import { useAuth } from './useAuth';
 
 // Wraps the pages that need a session: without one, go to the login.
@@ -13,5 +14,12 @@ export function RequireAuth() {
     );
   }
 
-  return user ? <Outlet /> : <Navigate to="/login" replace />;
+    return user ? (
+    <>
+      <Outlet />
+      <BottomNav />
+    </>
+  ) : (
+    <Navigate to="/login" replace />
+  );
 }
