@@ -42,3 +42,6 @@ backend/mapping.json
 
 # Local copy of the demo database
 demo.dump
+
+# Production database dumps
+backups/
