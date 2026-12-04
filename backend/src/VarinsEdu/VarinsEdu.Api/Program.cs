@@ -161,7 +161,11 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
-app.UseHttpsRedirection();
+// Behind the proxy, Caddy already handles HTTPS: redirecting here would only produce a warning.
+if (ForwardedHeadersSetup.ReadNetworks(builder.Configuration).Length == 0)
+{
+    app.UseHttpsRedirection();
+}
 app.UseCors(CorsSetup.PolicyName);
 app.UseAuthentication();
 
