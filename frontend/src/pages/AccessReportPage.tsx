@@ -169,7 +169,7 @@ export function AccessReportPage() {
 
             {data.byDay.length > 0 && (
               <div className="table-wrap">
-                <table className="table">
+                <table className="table table--stack">
                   <thead>
                     <tr>
                       <th scope="col">Fecha</th>
@@ -204,7 +204,7 @@ export function AccessReportPage() {
 
             {data.byGroup.length > 0 && (
               <div className="table-wrap">
-                <table className="table">
+                <table className="table table--stack">
                   <thead>
                     <tr>
                       <th scope="col">Grupo</th>

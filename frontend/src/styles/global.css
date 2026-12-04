@@ -709,7 +709,7 @@ h1 { overflow-wrap: anywhere; }
 /* ---- Staff screens (step 45D) ---- */
 @media (max-width: 640px) {
   /* The bottom bar already has "Inicio". */
-  .has-nav .page__header > .link { display: none; }
+  .has-nav .page__header > a.link[href='/'] { display: none; }
 
   /* Shorter camera, so the result below it stays on screen. */
   .scan-video { aspect-ratio: 4 / 3; }
@@ -751,4 +751,18 @@ input[type='file'] { height: auto; padding: var(--space-2) var(--space-3); }
   .check { min-height: var(--tap-size); }
 
   .login__form .actions { flex-direction: column; align-items: stretch; }
+}
+
+/* ---- Mobile fixes (step 45G) ---- */
+.page > * { min-width: 0; }
+h1, h2 { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+
+  .table--stack td { overflow-wrap: anywhere; }
+
+  /* A cell with buttons: label on top, buttons below at full width. */
+  .table--stack td:has(> .actions) { flex-direction: column; align-items: stretch; text-align: left; }
+  .table--stack td:has(> .actions) .actions > button { flex: 1 1 8rem; }
 }
